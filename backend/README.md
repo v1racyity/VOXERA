@@ -14,7 +14,7 @@ Conversion fields: `audio`, `model`, `pitch` (-24..24), `index_rate` (0..1), `ou
 
 Set a long random `VOXERA_API_KEY` on the worker host. Optionally set `VOXERA_CORS_ORIGINS` to an exact comma-separated list of trusted frontend origins. Never put the worker API key in browser JavaScript or a public Vite environment variable.
 
-Install voice model folders containing authorized `.pth` and optional `.index` files under `models/RVC_models/<model-name>/`. Install the compatible HuBERT checkpoint at `rvc/models/embedders/hubert_base.pt` as required by PolGen.
+Install voice model folders containing authorized `.pth` and optional `.index` files under `models/RVC_models/<model-name>/`. On startup, the worker invokes PolGen's model installer to fetch its required HuBERT and pitch-predictor checkpoints.
 
 ## Build and run
 
@@ -36,4 +36,4 @@ The host must have an NVIDIA GPU, a compatible driver, and NVIDIA Container Tool
 
 This is an initial single-worker inference adapter, not a complete multi-user production platform. Before exposing it to public users, put it behind an authenticated application server that verifies user sessions and authorizes model access, and add a durable job queue, per-user quotas, private object storage, malware/content validation, audit logs, retention/deletion controls, monitoring, and rate limits. Do not expose a shared API key to the browser.
 
-Only use voice models and recordings with the necessary rights and informed consent. Follow the upstream PolGen usage restrictions and include its MIT license notice when distributing substantial portions of the upstream software.
+Only use voice models and recordings with the necessary rights and informed consent. The upstream PolGen README separately prohibits selling voice models and generated voice clips and lists other prohibited misuse; review those terms with the project owner before launching a paid or public service. Include its MIT license notice when distributing substantial portions of the upstream software.
