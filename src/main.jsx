@@ -102,6 +102,7 @@ function App() {
       <div className="page-content"><div className="page-heading"><div><span className="eyebrow">VOXERA AI / WORKSPACE</span><h1>{title}</h1></div><div className="heading-date"><Activity size={15}/> Creative mode</div></div><Content/></div>
       <footer>© 2026 VOXERA AI <span>Built for creative voices.</span></footer>
     </main>
+    <nav className="mobile-dock" aria-label="Primary navigation">{nav.slice(0,4).map(item => {const Icon=item.icon;return <button key={item.id} className={page===item.id?'on':''} onClick={() => {setPage(item.id);setNotice('');}}><Icon size={18}/><span>{item.label==='Dashboard'?'Home':item.label==='Voice Changer'?'Changer':item.label}</span></button>})}</nav>
   </div>;
 }
 
