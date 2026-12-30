@@ -28,3 +28,48 @@ footer{padding:17px 40px;border-top:1px solid rgba(255,255,255,.1);font-size:9px
   .page-content{padding-bottom:100px}
   footer{padding-bottom:88px}
 }
+
+
+/* VOXERA motion system: soft Telegram-like tab feedback and calm page transitions. */
+:root{--motion-fast:180ms;--motion-ui:320ms;--motion-page:420ms;--motion-ease:cubic-bezier(.22,1,.36,1);--motion-spring:cubic-bezier(.18,.89,.32,1.28)}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{overscroll-behavior-y:contain}
+button,a,.tool-card,.voice-card,.panel,.upload-zone,.field select{touch-action:manipulation}
+button{transition:color var(--motion-fast) ease,background-color var(--motion-ui) var(--motion-ease),border-color var(--motion-ui) ease,box-shadow var(--motion-ui) var(--motion-ease),transform var(--motion-ui) var(--motion-spring),filter var(--motion-ui) ease}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid rgba(255,117,133,.85);outline-offset:3px}
+.page-transition{animation:voxeraPageIn var(--motion-page) var(--motion-ease) both;transform-origin:50% 10%}
+@keyframes voxeraPageIn{0%{opacity:0;transform:translate3d(0,12px,0) scale(.992);filter:blur(3px)}65%{filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.tool-card,.voice-card,.panel,.welcome,.plan-card{transition:transform 360ms var(--motion-spring),border-color 280ms ease,box-shadow 360ms var(--motion-ease),background-color 280ms ease}
+.tool-card:active,.voice-card:active{transform:scale(.965)}
+.primary-btn:active,.secondary-btn:active,.text-btn:active{transform:scale(.96)}
+.upload-zone{transition:transform 300ms var(--motion-spring),border-color 250ms ease,background 300ms ease,box-shadow 300ms ease}
+.upload-zone:active{transform:scale(.99)}
+.nav-item{transition:transform 260ms var(--motion-spring),background 260ms var(--motion-ease),color 200ms ease,border-color 260ms ease}
+.nav-item:active{transform:scale(.975)}
+.mobile-dock{isolation:isolate;overflow:visible;transform:translate3d(-50%,0,0);transition:box-shadow 350ms ease,border-color 350ms ease}
+.mobile-dock button{position:relative;isolation:isolate;overflow:hidden;height:51px;gap:2px;transition:color 220ms ease,transform 260ms var(--motion-spring);-webkit-user-select:none;user-select:none}
+.mobile-dock button:before{content:'';position:absolute;z-index:-1;inset:2px;border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(163,15,34,.34));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 5px 16px -10px rgba(255,65,91,.7);opacity:0;transform:scale(.72);transition:opacity 260ms ease,transform 380ms var(--motion-spring)}
+.mobile-dock button.on:before{opacity:1;transform:scale(1)}
+.mobile-dock button:active{transform:scale(.88)}
+.dock-icon{height:25px;display:grid;place-items:center;transform:translateY(2px);transition:transform 380ms var(--motion-spring),filter 300ms ease}
+.dock-label{font-size:8px;line-height:1.1;opacity:.78;transform:translateY(1px);transition:opacity 240ms ease,transform 320ms var(--motion-spring),font-weight 240ms ease}
+.mobile-dock button.on .dock-icon{transform:translateY(0) scale(1.08);filter:drop-shadow(0 2px 8px rgba(255,110,130,.4));animation:dockPop 420ms var(--motion-spring) both}
+.mobile-dock button.on .dock-label{opacity:1;transform:translateY(0);font-weight:750}
+@keyframes dockPop{0%{transform:translateY(5px) scale(.72)}55%{transform:translateY(-2px) scale(1.17)}100%{transform:translateY(0) scale(1.08)}}
+.mobile-dock button:focus-visible{outline:2px solid #ff8795;outline-offset:2px}
+@media(max-width:700px){
+ .mobile-dock{bottom:max(12px,env(safe-area-inset-bottom));padding:6px;border-radius:27px;background:rgba(20,17,22,.92);border-color:rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 14px 42px rgba(0,0,0,.48),0 2px 18px rgba(163,15,34,.12)}
+ .mobile-dock button{height:50px;border-radius:21px}
+ .mobile-dock button.on{background:transparent;border-color:transparent;box-shadow:none}
+ .mobile-dock button.on:before{opacity:1;transform:scale(1)}
+ .page-content{scroll-margin-top:10px}
+ .sidebar{transition:transform 380ms var(--motion-ease)}
+ .scrim{animation:scrimIn 260ms ease both}
+}
+@keyframes scrimIn{from{opacity:0}to{opacity:1}}
+@media(hover:hover) and (min-width:701px){.tool-card:hover,.voice-card:hover{transform:translateY(-4px)}.panel:hover{border-color:rgba(255,255,255,.2)}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .page-transition,.mobile-dock button.on .dock-icon{animation:none}
+ button,.tool-card,.voice-card,.panel,.welcome,.plan-card,.mobile-dock,.mobile-dock button,.mobile-dock button:before,.dock-icon,.dock-label,.sidebar{transition:none!important}
+}
