@@ -99,10 +99,10 @@ function App() {
     {mobileNav && <button className="scrim" onClick={() => setMobileNav(false)} aria-label="Close menu"/>}
     <main className="main">
       <header className="topbar"><button className="menu-btn" onClick={() => setMobileNav(true)}><Menu/></button><div className="breadcrumb">Workspace <span>/</span> <b>{title}</b></div><div className="top-actions"><span className="beta-pill"><i/> BETA</span><button className="avatar-small">V</button></div></header>
-      <div className="page-content"><div className="page-heading"><div><span className="eyebrow">VOXERA AI / WORKSPACE</span><h1>{title}</h1></div><div className="heading-date"><Activity size={15}/> Creative mode</div></div><Content/></div>
+      <div className="page-content"><div className="page-heading"><div><span className="eyebrow">VOXERA AI / WORKSPACE</span><h1>{title}</h1></div><div className="heading-date"><Activity size={15}/> Creative mode</div></div><div className="page-transition" key={page}><Content/></div></div>
       <footer>© 2026 VOXERA AI <span>Built for creative voices.</span></footer>
     </main>
-    <nav className="mobile-dock" aria-label="Primary navigation">{nav.slice(0,4).map(item => {const Icon=item.icon;return <button key={item.id} className={page===item.id?'on':''} onClick={() => {setPage(item.id);setNotice('');}}><Icon size={18}/><span>{item.label==='Dashboard'?'Home':item.label==='Voice Changer'?'Changer':item.label}</span></button>})}</nav>
+    <nav className="mobile-dock" aria-label="Primary navigation">{nav.slice(0,4).map(item => {const Icon=item.icon;return <button key={item.id} aria-current={page===item.id?'page':undefined} className={page===item.id?'on':''} onClick={() => {setPage(item.id);setNotice('');}}><span className="dock-icon"><Icon size={19} strokeWidth={page===item.id?2.5:2}/></span><span className="dock-label">{item.label==='Dashboard'?'Home':item.label==='Voice Changer'?'Changer':item.label}</span></button>})}</nav>
   </div>;
 }
 
