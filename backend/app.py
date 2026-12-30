@@ -33,6 +33,14 @@ if ALLOWED_ORIGINS:
 inference_lock = threading.Lock()
 
 
+@app.on_event("startup")
+def install_polgen_assets() -> None:
+    # PolGen downloads its compatible HuBERT and pitch-predictor checkpoints on first boot.
+    from assets.model_installer import check_and_install_models
+
+    check_and_install_models()
+
+
 def require_key(provided: str | None) -> None:
     if not API_KEY:
         raise HTTPException(status_code=503, detail="Inference API is not configured.")
