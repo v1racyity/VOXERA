@@ -1,0 +1,9 @@
+.git
+node_modules
+dist
+.env
+.env.*
+output
+models
+__pycache__
+*.pyc
